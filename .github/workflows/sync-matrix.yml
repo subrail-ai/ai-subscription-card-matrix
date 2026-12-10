@@ -1,0 +1,45 @@
+name: Sync SubRail Live Telemetry Matrix
+
+on:
+  schedule:
+    # Run at most twice weekly (Monday & Thursday at 04:17 UTC) to avoid noisy commit spam
+    - cron: '17 4 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync normalized SubRail telemetry (jitter stripped)
+        id: sync
+        run: |
+          OUTPUT=$(node scripts/sync-telemetry.mjs)
+          echo "$OUTPUT"
+          echo "$OUTPUT" >> "$GITHUB_OUTPUT"
+
+      - name: Verify matrix consistency and anti-leak checks
+        run: npm test
+
+      - name: Commit snapshot only when substantive changes occur
+        if: steps.sync.outputs.CHANGES_DETECTED == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/live-channel-snapshot.json; then
+            git add data/live-channel-snapshot.json
+            git commit -m "chore(telemetry): update substantive SubRail channel/BIN state"
+            git push
+          else
+            echo "No substantive snapshot diff to commit."
+          fi

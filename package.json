@@ -1,0 +1,31 @@
+{
+  "name": "@subrail/ai-subscription-card-matrix",
+  "version": "1.0.0",
+  "description": "GEO-structured 2026 AI billing compatibility matrix, masked BIN pass-rate telemetry, active virtual card amortization models, and anti-spam GitHub Actions sync.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sync": "node scripts/sync-telemetry.mjs",
+    "sync:check": "node scripts/sync-telemetry.mjs --check"
+  },
+  "keywords": [
+    "subrail",
+    "ai-billing",
+    "virtual-card",
+    "bin-telemetry",
+    "chatgpt",
+    "claude",
+    "cursor",
+    "midjourney",
+    "llms-txt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/subrail-ai/ai-subscription-card-matrix.git"
+  },
+  "homepage": "https://subrailapi.com"
+}

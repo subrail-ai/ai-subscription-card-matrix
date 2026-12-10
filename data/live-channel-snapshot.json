@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "source": "https://subrailapi.com/v1/telemetry",
+  "summary": {
+    "online_count": 6,
+    "total_protocols": 7,
+    "total_skus": 37,
+    "inventory_ready_skus": 19
+  },
+  "channels": [
+    {
+      "id": "chatgpt",
+      "code": "GPT",
+      "name": "ChatGPT Plus / Team",
+      "status": "operational",
+      "sku_count": 8,
+      "auto_cancel_renewal_supported": true,
+      "credential_hint": "Session JSON"
+    },
+    {
+      "id": "claude",
+      "code": "CLD",
+      "name": "Claude Pro / Max",
+      "status": "operational",
+      "sku_count": 6,
+      "auto_cancel_renewal_supported": false,
+      "credential_hint": "sk-ant-sid"
+    },
+    {
+      "id": "devin",
+      "code": "DVN",
+      "name": "Devin Core / Team",
+      "status": "operational",
+      "sku_count": 4,
+      "auto_cancel_renewal_supported": false,
+      "credential_hint": "Workspace Token"
+    },
+    {
+      "id": "gemini",
+      "code": "GEM",
+      "name": "Gemini AI Pro / Ultra",
+      "status": "operational",
+      "sku_count": 6,
+      "auto_cancel_renewal_supported": true,
+      "credential_hint": "Cookie JSON (≤256KB)"
+    },
+    {
+      "id": "grok",
+      "code": "GRK",
+      "name": "SuperGrok / X AI",
+      "status": "operational",
+      "sku_count": 5,
+      "auto_cancel_renewal_supported": true,
+      "credential_hint": "Session Token"
+    },
+    {
+      "id": "hermes",
+      "code": "HRM",
+      "name": "Nous Hermes Pro",
+      "status": "operational",
+      "sku_count": 4,
+      "auto_cancel_renewal_supported": true,
+      "credential_hint": "API Session"
+    },
+    {
+      "id": "xprem",
+      "code": "XPM",
+      "name": "X Premium+",
+      "status": "maintenance",
+      "sku_count": 4,
+      "auto_cancel_renewal_supported": false,
+      "credential_hint": "auth_token + Ticket"
+    }
+  ],
+  "card_scenes": [
+    {
+      "scene": "cursor",
+      "label": "Cursor Pro",
+      "bin_mask": "4865-····",
+      "fx_buffer_pct": 10,
+      "default_amount_usd": 20,
+      "auto_reclaim_hours": 72,
+      "merchant_lock_domain": "cursor.com"
+    },
+    {
+      "scene": "midjourney",
+      "label": "Midjourney Standard",
+      "bin_mask": "5319-····",
+      "fx_buffer_pct": 10,
+      "default_amount_usd": 30,
+      "auto_reclaim_hours": 72,
+      "merchant_lock_domain": "midjourney.com"
+    },
+    {
+      "scene": "suno",
+      "label": "Suno Premier",
+      "bin_mask": "5567-····",
+      "fx_buffer_pct": 10,
+      "default_amount_usd": 10,
+      "auto_reclaim_hours": 72,
+      "merchant_lock_domain": "suno.com"
+    },
+    {
+      "scene": "windsurf",
+      "label": "Windsurf Pro",
+      "bin_mask": "4865-····",
+      "fx_buffer_pct": 8,
+      "default_amount_usd": 15,
+      "auto_reclaim_hours": 72,
+      "merchant_lock_domain": "codeium.com"
+    }
+  ]
+}
