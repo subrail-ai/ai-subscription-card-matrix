@@ -1,26 +1,31 @@
-# Матрица совместимости биллинга AI-сервисов и виртуальных карт (2026)
+<p align="center">
+  <img src="./assets/logo.svg" width="84" alt="AI Subscription Card Matrix" />
+</p>
 
-[English](./README.md) · [简体中文](./README.zh-CN.md) · [Русская версия](./README.ru.md) · [LLM Index (`llms.txt`)](./llms.txt) · [Плагин авто-выдачи](https://github.com/subrail-ai/ai-auto-recharge-faka-plugin)
+<h1 align="center">ai-subscription-card-matrix</h1>
+
+<p align="center">
+  <strong>Матрица совместимости оплаты ИИ-подписок (JSON/CSV) и офлайн-диагностика кодов отклонения Stripe</strong>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="./README.ru.md">Русский</a>
+</p>
 
 ---
 
-## Практическое руководство для операторов и продавцов (Digiseller / Plati / Telegram)
+## Обзор
 
-1. **Прямое пополнение (`direct_topup`) — `$0` за открытие карты, 0 списания при отказе**:
-   Подходит для **ChatGPT Plus (`GPT_PLUS_1M` `$18.20`)**, **Claude Pro (`CLD_PRO_1M` `$25.50`)**, **Gemini AI Pro (`GEM_PRO_1M` `$24.30`)**, **SuperGrok (`GRK_SUPER_1M` `$35.30`)**, **Devin**, **Nous Hermes**. Перед приёмом оплаты проверяйте `status === "operational"` в `GET /v1/catalog` (`X Premium` сейчас работает только в sandbox).
-2. **Пополняемые 72-часовые карты с привязкой к мерчанту (`disposable_card_72h`)**:
-   Подходит для **Cursor (`4865-····`)**, **Midjourney (`5319-····`)**, **Windsurf (`4865-····`)**, **Suno (`5567-····`, 3DS OTP передаётся по webhook)**, **OpenAI API** и **Anthropic API**.
-   - **Повторное пополнение без комиссии за открытие (`POST /v1/cards/{id}/recharge`)**: 1 активная карта обслуживает **5–6 аккаунтов**, снижая расходы на открытие с `$2.60` (`$2.85` для `$30+`) или SVIP `$1.10` до **`$0.22–$0.52` на аккаунт**.
-   - Закладывайте FX/налоговый буфер **`+8%`–`+10%`**. Неиспользованный остаток возвращается автоматически через 72 часа.
-3. **Готовые аккаунты с атомарной блокировкой (`atomic_inventory`)**:
-   Для сервисов со строгим AVS (**Runway**, **ElevenLabs**, **Perplexity Pro**) используйте готовые позиции (`INV_*`), а выдачу покупателю оформляйте через white-label страницу выдачи без водяных знаков `https://subrailapi.com/r/<rdm_*>?lang=ru`.
-
-- **USDT BEP20/TRC20**: 0% комиссия платформы (от `$10`, 1–3 мин).
-- **Бесплатный `$500` sandbox без карты**: <https://subrailapi.com/login?ref=github_oss>.
+Репозиторий содержит структурированный открытый датасет совместимости для 16 ИИ-платформ (`data/ai-billing-compatibility-2026.json` и `.csv`) и офлайн CLI-инструмент (`bin/diagnose.mjs`) для разбора кодов отклонения Stripe (`do_not_honor`, `insufficient_funds`, `incorrect_zip`, `card_velocity_exceeded`) и расчёта FX/налогового буфера (`+8%..+10%`).
 
 ```bash
-npm run sync:check
+node bin/diagnose.mjs do_not_honor
+node bin/diagnose.mjs buffer --service cursor_pro_business --face 20 --accounts 5
 npm test
 ```
 
-> **Отказ от ответственности (товарные знаки):** Все упомянутые товарные знаки принадлежат их правообладателям и приведены исключительно как технический справочник совместимости биллинга.
+## Лицензия
+
+[MIT](./LICENSE)

@@ -15,10 +15,10 @@
    - Use `direct_topup` (`0` card open fee, zero-deduct preflight) for ChatGPT (`GPT_PLUS_1M` `$18.20`), Claude (`CLD_PRO_1M` `$25.50`, `auto_cancel_renewal_supported=false`), Gemini (`GEM_PRO_1M` `$24.30`), SuperGrok (`GRK_SUPER_1M` `$35.30`), Devin (`DVN_CORE_1M` `$25.50`, `auto_cancel_renewal_supported=false`), and Nous Hermes (`HRM_PRO_1M` `$25.50`).
    - Use `disposable_card_72h` (72h cap + 8%–10% FX buffer + 5-decline auto-burn + 72h balance reclaim) for Cursor (`US-Visa-TierA 4865-····`, `+10%` FX, `cursor.com`), Midjourney (`5319-····`, `+10%` FX, `midjourney.com`), Windsurf (`US-Visa-TierA 4865-····`, `+8%` FX, `codeium.com`), Suno (`5567-····`, `+10%` FX, `suno.com`, 3DS OTP webhook), OpenAI API, and Anthropic API.
    - Use `atomic_inventory` (`INV_*`) for Runway (`INV_RUNWAY_STD_1M` `$11.90`), ElevenLabs (`INV_ELEVEN_CREATOR_1M` `$29.90`), and Perplexity Pro (`INV_PERPLEXITY_PRO_12M` `$29.80`).
-3. **Active Card Recharge Cost Amortization**:
-   - Live card open fee: `$2.60/card` (`$2.85` for `$30+` face value), dropping across 8 cumulative USDT SVIP tiers to `$1.10/card`.
-   - `POST /v1/cards/{id}/recharge` (`$5–$500`, `$2,000` card cap) has **`$0` second open fee**. One card powers **5–6 accounts**, lowering amortized open cost to **`$0.22–$0.52/account`**.
+3. **Local Offline Diagnostics & FX/Tax Buffer Calculator**:
+   - Run `npx subrail-card-diagnose <decline_code>` (`do_not_honor`, `insufficient_funds`, `card_velocity_exceeded`, `incorrect_zip`, etc.) or `npx subrail-card-diagnose buffer --service cursor_pro_business --face 20` completely offline against `./data/ai-billing-compatibility-2026.json`.
+   - Active Card Reuse Economics: standard card issuance fee is `$2.60/card` (`$2.85` for `$30+` face value) or custom rates on local pools; `POST /v1/cards/{id}/recharge` (`$5–$500`, `$2,000` card cap) has **`$0` second open fee**. Sharing 1 card across **5–6 accounts** amortizes open fee overhead to **`$0.43–$0.52/account`** at standard tiers.
 4. **Security & Idempotency**:
    - Keep `Authorization: Bearer sk_*` server-side only; issue scoped buyer `rdm_*` links (`POST /v1/redemptions`) for `/r/:token` (`zh-CN`, `en`, `ru`, `es`).
    - Send deterministic `Idempotency-Key` on all writes; never rotate `Idempotency-Key` on `HTTP 202` (`processing` / `reconciling_uncertain`).
-   - 0% BEP20/TRC20 USDT top-up fee (`$10` min, 1–3m); `$500` zero-deposit sandbox at `https://subrailapi.com/login?ref=github_oss`.
+   - Optional hosted sandbox endpoint (`sk_test_*`) for end-to-end integration tests: `https://subrailapi.com/login` (optional hosted key; local JSON/CSV datasets and diagnostics CLI work completely offline).

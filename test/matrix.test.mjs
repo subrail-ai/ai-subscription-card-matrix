@@ -10,6 +10,8 @@ import {
   normalizeTelemetrySnapshot,
   syncTelemetry
 } from '../scripts/sync-telemetry.mjs';
+import { computeBillingBuffer, diagnoseDeclineCode } from '../src/diagnostics.mjs';
+import { runDiagnoseCli } from '../bin/diagnose.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -179,6 +181,38 @@ test('sync-telemetry strips updated_at and p95_ms jitter to prevent noisy GitHub
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('Offline Stripe decline diagnostics CLI and billing FX/tax buffer calculator', async () => {
+  const known = diagnoseDeclineCode('do_not_honor');
+  assert.equal(known.known, true);
+  assert.equal(known.retry_same_card, false);
+  assert.equal(known.category, 'issuer_rejection');
+
+  const unknown = diagnoseDeclineCode('unknown_code_xyz');
+  assert.equal(unknown.known, false);
+  assert.ok(Array.isArray(unknown.known_codes) && unknown.known_codes.length >= 8);
+
+  const buf = await computeBillingBuffer({
+    serviceId: 'cursor_pro_business',
+    faceUsd: 20,
+    accountsPerCard: 5,
+    openFeeUsd: 2.6
+  });
+  assert.equal(buf.recommended_card_load_usd, 22);
+  assert.equal(buf.amortized_open_fee_per_account_usd, 0.52);
+
+  const logsA = [];
+  await runDiagnoseCli(['insufficient_funds', '--json'], (m) => logsA.push(m));
+  const parsedA = JSON.parse(logsA.join('\n'));
+  assert.equal(parsedA.code, 'insufficient_funds');
+  assert.equal(parsedA.retry_same_card, true);
+
+  const logsB = [];
+  await runDiagnoseCli(['buffer', '--service', 'cursor_pro_business', '--face', '20', '--json'], (m) => logsB.push(m));
+  const parsedB = JSON.parse(logsB.join('\n'));
+  assert.equal(parsedB.recommended_card_load_usd, 22);
+  assert.equal(parsedB.amortized_open_fee_per_account_usd, 0.52);
 });
 
 test('Zero 6-digit BINs and cleanroom compliance across all repository files', async () => {

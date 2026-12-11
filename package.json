@@ -7,8 +7,12 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "bin": {
+    "subrail-diagnose": "./bin/diagnose.mjs"
+  },
   "scripts": {
     "test": "node --test",
+    "diagnose": "node bin/diagnose.mjs",
     "sync": "node scripts/sync-telemetry.mjs",
     "sync:check": "node scripts/sync-telemetry.mjs --check"
   },
