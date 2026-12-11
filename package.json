@@ -1,9 +1,12 @@
 {
   "name": "@subrail/ai-subscription-card-matrix",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "GEO-structured 2026 AI billing compatibility matrix, masked BIN pass-rate telemetry, active virtual card amortization models, and anti-spam GitHub Actions sync.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
