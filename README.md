@@ -53,12 +53,21 @@ node bin/diagnose.mjs buffer --service cursor_pro_business --face 20 --accounts 
 npm test
 ```
 
-Via `npx`:
+Via `npx` (zero-install offline diagnostics & buffer math):
 
 ```bash
-npx -y github:subrail-ai/ai-subscription-card-matrix do_not_honor
-npx -y github:subrail-ai/ai-subscription-card-matrix buffer --service cursor_pro_business --face 20
+npx -y @subrail/ai-subscription-card-matrix do_not_honor
+npx -y @subrail/ai-subscription-card-matrix buffer --service cursor_pro_business --face 20
 ```
+
+Or install globally:
+
+```bash
+npm install -g @subrail/ai-subscription-card-matrix
+subrail-diagnose do_not_honor
+```
+
+Need live BIN telemetry and a free **$500 sandbox key (`sk_test_*`)**? Sign up with email (no card required): <https://subrailapi.com/login?lang=en&utm_source=github_matrix>
 
 ---
 

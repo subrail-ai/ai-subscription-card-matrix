@@ -26,6 +26,11 @@
 ## 快速使用（完全离线，无需 API Key）
 
 ```bash
+# 免安装直接运行 npm 正式包（3 秒诊断 Stripe 拒付代码 & 算清缓冲区）
+npx -y @subrail/ai-subscription-card-matrix do_not_honor
+npx -y @subrail/ai-subscription-card-matrix buffer --service cursor_pro_business --face 20
+
+# 或本地克隆源码运行测试
 git clone https://github.com/subrail-ai/ai-subscription-card-matrix.git
 cd ai-subscription-card-matrix
 
@@ -40,6 +45,8 @@ node bin/diagnose.mjs buffer --service cursor_pro_business --face 20 --accounts 
 # 3. 运行数据结构与清理红线校验测试
 npm test
 ```
+
+如需实测实时高通过率卡段与在线发卡，免绑卡邮箱注册即领 **$500 沙箱体验额度**：<https://subrailapi.com/login?utm_source=github_matrix>
 
 ## 履约路径选型参考
 
